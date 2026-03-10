@@ -79,5 +79,38 @@
       "numberListAlignment": "normalize",
       "jsonEolStyle": "lf"
     }
+  },
+  {
+    "name": "wiki_basicobject_example",
+    "before": "before009.json",
+    "after": "after009.json",
+    "xoptions": {
+      "maxInlineComplexity": 0,
+      "maxTableRowComplexity": 2,
+      "numberListAlignment": "normalize",
+      "jsonEolStyle": "lf"
+    }
+  },
+  {
+    "name": "wiki_example_with_commments",
+    "before": "before010.json",
+    "after": "after010.json",
+    "options": {
+      "commentPolicy": "preserve",
+      "maxTableRowComplexity": 2,
+      "numberListAlignment": "normalize",
+      "jsonEolStyle": "lf"
+    }
+  },
+  {
+    "name": "wiki_attackplans_motivation_example",
+    "before": "before011.json",
+    "after": "after011.json",
+    "options": {
+      "maxInlineComplexity": 0,
+      "maxTableRowComplexity": 2,
+      "numberListAlignment": "normalize",
+      "jsonEolStyle": "lf"
+    }
   }
 ]
