@@ -56,7 +56,7 @@ package main
 import (
 	"fmt"
 
-	fj "github.com/amarcuse/go-fractured-json"
+	fj "github.com/FileFormatInfo/go-fractured-json"
 )
 
 func main() {
