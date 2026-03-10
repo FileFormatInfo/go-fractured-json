@@ -1,0 +1,83 @@
+[
+  {
+    "name": "wiki_max_inline_complexity_1",
+    "before": "before001.json",
+    "after": "after001.json",
+    "options": {
+      "maxInlineComplexity": 1,
+      "jsonEolStyle": "lf"
+    }
+  },
+  {
+    "name": "wiki_colon_before_prop_name_padding_true",
+    "before": "before002.json",
+    "after": "after002.json",
+    "options": {
+      "colonBeforePropNamePadding": true,
+      "maxTotalLineLength": 80,
+      "jsonEolStyle": "lf"
+    }
+  },
+  {
+    "name": "wiki_always_expand_depth_1",
+    "before": "before003.json",
+    "after": "after003.json",
+    "options": {
+      "alwaysExpandDepth": 1,
+      "maxInlineComplexity": 3,
+      "jsonEolStyle": "lf"
+    }
+  },
+  {
+    "name": "wiki_simple_bracket_padding_true",
+    "before": "before004.json",
+    "after": "after004.json",
+    "options": {
+      "simpleBracketPadding": true,
+      "maxTotalLineLength": 80,
+      "jsonEolStyle": "lf"
+    }
+  },
+  {
+    "name": "allow_trailing_commas",
+    "before": "before005.json",
+    "after": "after005.json",
+    "options": {
+      "maxInlineComplexity": 0,
+      "allowTrailingCommas": true,
+      "jsonEolStyle": "lf"
+    }
+  },
+  {
+    "name": "preserve_comments",
+    "before": "before006.json",
+    "after": "after006.json",
+    "options": {
+      "maxInlineComplexity": 0,
+      "commentPolicy": "preserve",
+      "jsonEolStyle": "lf"
+    }
+  },
+  {
+    "name": "table_number_decimal_alignment",
+    "before": "before007.json",
+    "after": "after007.json",
+    "options": {
+      "maxInlineComplexity": 0,
+      "maxTableRowComplexity": 2,
+      "numberListAlignment": "decimal",
+      "jsonEolStyle": "lf"
+    }
+  },
+  {
+    "name": "table_number_normalize_alignment",
+    "before": "before008.json",
+    "after": "after008.json",
+    "options": {
+      "maxInlineComplexity": 0,
+      "maxTableRowComplexity": 2,
+      "numberListAlignment": "normalize",
+      "jsonEolStyle": "lf"
+    }
+  }
+]
