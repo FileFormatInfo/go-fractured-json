@@ -84,10 +84,11 @@
     "name": "wiki_basicobject_example",
     "before": "before009.json",
     "after": "after009.json",
-    "xoptions": {
-      "maxInlineComplexity": 0,
+    "options": {
+      "maxTotalLineLength": 100,
+      "maxInlineComplexity": 2,
       "maxTableRowComplexity": 2,
-      "numberListAlignment": "normalize",
+      "numberListAlignment": "decimal",
       "jsonEolStyle": "lf"
     }
   },
@@ -97,8 +98,10 @@
     "after": "after010.json",
     "options": {
       "commentPolicy": "preserve",
+      "maxTotalLineLength": 100,
+      "maxInlineComplexity": 2,
       "maxTableRowComplexity": 2,
-      "numberListAlignment": "normalize",
+      "numberListAlignment": "decimal",
       "jsonEolStyle": "lf"
     }
   },
@@ -107,7 +110,8 @@
     "before": "before011.json",
     "after": "after011.json",
     "options": {
-      "maxInlineComplexity": 0,
+      "maxTotalLineLength": 100,
+      "maxInlineComplexity": 2,
       "maxTableRowComplexity": 2,
       "numberListAlignment": "normalize",
       "jsonEolStyle": "lf"

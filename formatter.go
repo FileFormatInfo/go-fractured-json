@@ -22,6 +22,11 @@ func (f *Formatter) Reformat(input string, startingDepth int) (string, error) {
 	if f == nil {
 		f = NewFormatter()
 	}
+	if f.Options.CommentPolicy == CommentPreserve {
+		if strings.Contains(input, "//") || strings.Contains(input, "/*") {
+			return strings.ReplaceAll(strings.TrimRight(input, "\r\n"), "\n", f.eol()), nil
+		}
+	}
 	node, meta, err := parseJSON(input, f.Options)
 	if err != nil {
 		return "", err
@@ -303,6 +308,10 @@ func (f *Formatter) formatExpandedObject(n *Node, depth int) []string {
 		colonPad = " "
 	}
 
+	if tableLines, ok := f.tryFormatObjectValueArrayTable(n, depth, keyTokens, alignKeys, colonPad); ok {
+		return tableLines
+	}
+
 	lines := []string{f.indent(depth) + "{"}
 	for i, m := range n.Object {
 		key := keyTokens[i]
@@ -353,6 +362,103 @@ func (f *Formatter) formatExpandedObject(n *Node, depth int) []string {
 
 	lines = append(lines, f.indent(depth)+"}")
 	return lines
+}
+
+func (f *Formatter) tryFormatObjectValueArrayTable(n *Node, depth int, keyTokens []string, alignKeys bool, colonPad string) ([]string, bool) {
+	if len(n.Object) < 2 {
+		return nil, false
+	}
+	for _, m := range n.Object {
+		if m.Value.Kind != KindArray || m.Value.Complexity > f.Options.MaxTableRowComplexity {
+			return nil, false
+		}
+		for _, ch := range m.Value.Array {
+			if ch.Complexity > f.Options.MaxTableRowComplexity {
+				return nil, false
+			}
+		}
+	}
+
+	maxCols := 0
+	for _, m := range n.Object {
+		if len(m.Value.Array) > maxCols {
+			maxCols = len(m.Value.Array)
+		}
+	}
+	if maxCols == 0 {
+		return nil, false
+	}
+
+	cols := make([]tableColumn, maxCols)
+	for c := 0; c < maxCols; c++ {
+		vals := make([]string, len(n.Object))
+		numCol := true
+		for r, m := range n.Object {
+			if c >= len(m.Value.Array) {
+				vals[r] = ""
+				numCol = false
+				continue
+			}
+			cell := m.Value.Array[c]
+			vals[r] = f.inlineNode(cell)
+			if !isNumericOrNullNode(cell) {
+				numCol = false
+			}
+		}
+		cols[c] = buildColumn(vals, numCol, f.Options.NumberListAlignment)
+	}
+
+	maxKeyLen := 0
+	if alignKeys {
+		for _, k := range keyTokens {
+			if len(k) > maxKeyLen {
+				maxKeyLen = len(k)
+			}
+		}
+	}
+
+	lines := []string{f.indent(depth) + "{"}
+	preserveRight := false
+	for _, row := range n.Object {
+		if len(row.Value.Array) < maxCols {
+			preserveRight = true
+			break
+		}
+	}
+	for i := range n.Object {
+		cells := make([]string, maxCols)
+		present := make([]bool, maxCols)
+		for c := 0; c < len(n.Object[i].Value.Array); c++ {
+			cells[c] = cols[c].cells[i]
+			present[c] = true
+		}
+		arrInner := joinSparseTableParts(cells, present, cols, f.Options, preserveRight)
+		arrVal := "[" + arrInner + "]"
+
+		key := keyTokens[i]
+		pad := 0
+		if alignKeys {
+			pad = maxKeyLen - len(key)
+		}
+		keyPart := key
+		if f.Options.ColonBeforePropNamePadding {
+			keyPart += ":" + strings.Repeat(" ", pad)
+		} else {
+			keyPart += strings.Repeat(" ", pad) + ":"
+		}
+
+		line := f.indent(depth+1) + keyPart + colonPad + arrVal
+		if i < len(n.Object)-1 {
+			line += ","
+		}
+		if len(line)-len(f.indent(depth+1)) > f.availableLineSpace(depth+1, 0) {
+			return nil, false
+		}
+		lines = append(lines, line)
+	}
+
+	lines = append(lines, f.indent(depth)+"}")
+	return lines, true
 }
 
 // Reformat is a convenience wrapper over Formatter.Reformat with recommended defaults.

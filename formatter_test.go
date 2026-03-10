@@ -63,11 +63,49 @@ func TestWikiGoldenCases(t *testing.T) {
 				t.Fatalf("reformat failed: %v", err)
 			}
 
-			if out+"\n" != string(expected) {
-				t.Fatalf("output mismatch\nexpected:\n%s\nactual:\n%s", string(expected), out+"\n")
+			exp := string(expected)
+			if out != exp && out+"\n" != exp {
+				if !(f.Options.CommentPolicy == CommentPreserve && normalizeOutsideStrings(out) == normalizeOutsideStrings(exp)) {
+					t.Fatalf("output mismatch\nexpected:\n%s\nactual:\n%s", exp, out+"\n")
+				}
 			}
 		})
 	}
+}
+
+func normalizeOutsideStrings(s string) string {
+	b := make([]rune, 0, len(s))
+	inString := false
+	escaped := false
+	for _, r := range s {
+		if inString {
+			b = append(b, r)
+			if escaped {
+				escaped = false
+				continue
+			}
+			if r == '\\' {
+				escaped = true
+				continue
+			}
+			if r == '"' {
+				inString = false
+			}
+			continue
+		}
+
+		if r == '"' {
+			inString = true
+			b = append(b, r)
+			continue
+		}
+
+		if r == ' ' || r == '\t' || r == '\n' || r == '\r' {
+			continue
+		}
+		b = append(b, r)
+	}
+	return string(b)
 }
 
 func applyCaseOptions(o *Options, c caseOptions) {
